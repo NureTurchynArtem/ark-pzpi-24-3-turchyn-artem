@@ -1,0 +1,2706 @@
+{
+    "openapi": "3.0.0",
+    "paths": {
+        "/api/health": {
+            "get": {
+                "operationId": "HealthController_check",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "summary": "\u041f\u0435\u0440\u0435\u0432\u0456\u0440\u0438\u0442\u0438 \u0440\u043e\u0431\u043e\u0442\u0443 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0442\u0430 \u0437\u2019\u0454\u0434\u043d\u0430\u043d\u043d\u044f \u0437 \u0411\u0414",
+                "tags": [
+                    "\u0421\u0442\u0430\u043d \u0441\u0435\u0440\u0432\u0435\u0440\u0430"
+                ]
+            }
+        },
+        "/api/locales": {
+            "get": {
+                "operationId": "LocalesController_findAll",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "summary": "\u041f\u0456\u0434\u0442\u0440\u0438\u043c\u0443\u0432\u0430\u043d\u0456 \u043b\u043e\u043a\u0430\u043b\u0456: \u043a\u043e\u0434\u0443\u0432\u0430\u043d\u043d\u044f, \u043d\u0430\u043f\u0440\u044f\u043c \u0442\u0435\u043a\u0441\u0442\u0443, \u0444\u043e\u0440\u043c\u0430\u0442\u0438 \u0434\u0430\u0442\u0438 \u0456 \u0447\u0438\u0441\u0435\u043b, \u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u043c\u0456\u0440; \u043f\u0435\u0440\u0435\u043b\u0456\u043a \u043e\u0434\u0438\u043d\u0438\u0446\u044c \u0432\u0438\u043c\u0456\u0440\u044e\u0432\u0430\u043d\u043d\u044f",
+                "tags": [
+                    "\u041b\u043e\u043a\u0430\u043b\u0456\u0437\u0430\u0446\u0456\u044f"
+                ]
+            }
+        },
+        "/api/audit-logs": {
+            "get": {
+                "operationId": "AuditController_findAll",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041d\u043e\u043c\u0435\u0440 \u0441\u0442\u043e\u0440\u0456\u043d\u043a\u0438",
+                        "schema": {
+                            "minimum": 1,
+                            "default": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u0456\u0432 \u043d\u0430 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456",
+                        "schema": {
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "userId",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u0425\u0442\u043e \u0432\u0438\u043a\u043e\u043d\u0430\u0432 \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u044e",
+                        "schema": {
+                            "example": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "entityType",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u0422\u0438\u043f \u0441\u0443\u0442\u043d\u043e\u0441\u0442\u0456: User, Device, Action",
+                        "schema": {
+                            "example": "User",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "operation",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "example": "USER_CREATED",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041f\u043e\u0447\u0430\u0442\u043e\u043a \u043f\u0435\u0440\u0456\u043e\u0434\u0443 (UTC)",
+                        "schema": {
+                            "format": "date-time",
+                            "example": "2026-11-01T00:00:00Z",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041a\u0456\u043d\u0435\u0446\u044c \u043f\u0435\u0440\u0456\u043e\u0434\u0443 (UTC)",
+                        "schema": {
+                            "format": "date-time",
+                            "example": "2026-12-31T23:59:59Z",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0416\u0443\u0440\u043d\u0430\u043b \u0430\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0430\u0442\u0438\u0432\u043d\u0438\u0445 \u0437\u043c\u0456\u043d (\u0444\u0456\u043b\u044c\u0442\u0440\u0438, \u043f\u0430\u0433\u0456\u043d\u0430\u0446\u0456\u044f)",
+                "tags": [
+                    "\u0416\u0443\u0440\u043d\u0430\u043b \u0430\u0443\u0434\u0438\u0442\u0443"
+                ]
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "operationId": "AuthController_login",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "summary": "\u0412\u0445\u0456\u0434 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430 \u0442\u0430 \u043e\u0442\u0440\u0438\u043c\u0430\u043d\u043d\u044f JWT-\u0442\u043e\u043a\u0435\u043d\u0430",
+                "tags": [
+                    "\u0410\u0432\u0442\u0435\u043d\u0442\u0438\u0444\u0456\u043a\u0430\u0446\u0456\u044f"
+                ]
+            }
+        },
+        "/api/auth/me": {
+            "get": {
+                "operationId": "AuthController_me",
+                "parameters": [],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u041f\u0440\u043e\u0444\u0456\u043b\u044c \u043f\u043e\u0442\u043e\u0447\u043d\u043e\u0433\u043e \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430",
+                "tags": [
+                    "\u0410\u0432\u0442\u0435\u043d\u0442\u0438\u0444\u0456\u043a\u0430\u0446\u0456\u044f"
+                ]
+            }
+        },
+        "/api/auth/me/personal-data": {
+            "get": {
+                "operationId": "AuthController_myPersonalData",
+                "parameters": [],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0412\u0438\u0432\u0430\u043d\u0442\u0430\u0436\u0438\u0442\u0438 \u0432\u043b\u0430\u0441\u043d\u0456 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u044c\u043d\u0456 \u0434\u0430\u043d\u0456 (GDPR, \u0441\u0442. 15, 20)",
+                "tags": [
+                    "\u0410\u0432\u0442\u0435\u043d\u0442\u0438\u0444\u0456\u043a\u0430\u0446\u0456\u044f"
+                ]
+            }
+        },
+        "/api/users": {
+            "get": {
+                "operationId": "UsersController_findAll",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041d\u043e\u043c\u0435\u0440 \u0441\u0442\u043e\u0440\u0456\u043d\u043a\u0438",
+                        "schema": {
+                            "minimum": 1,
+                            "default": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u0456\u0432 \u043d\u0430 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456",
+                        "schema": {
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "roleId",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "example": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "isActive",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "example": true,
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041f\u043e\u0448\u0443\u043a \u0437\u0430 email \u0430\u0431\u043e \u041f\u0406\u0411",
+                        "schema": {
+                            "example": "\u043c\u0435\u043b\u044c\u043d\u0438\u043a",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u043f\u0438\u0441\u043e\u043a \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456\u0432 (\u0444\u0456\u043b\u044c\u0442\u0440\u0438, \u043f\u0430\u0433\u0456\u043d\u0430\u0446\u0456\u044f)",
+                "tags": [
+                    "\u041a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456"
+                ]
+            },
+            "post": {
+                "operationId": "UsersController_create",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateUserDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u0442\u0432\u043e\u0440\u0438\u0442\u0438 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430",
+                "tags": [
+                    "\u041a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456"
+                ]
+            }
+        },
+        "/api/users/{id}": {
+            "get": {
+                "operationId": "UsersController_findOne",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u041a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447 \u0437\u0430 \u0456\u0434\u0435\u043d\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u043e\u0440\u043e\u043c",
+                "tags": [
+                    "\u041a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456"
+                ]
+            },
+            "put": {
+                "operationId": "UsersController_update",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateUserDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u041e\u043d\u043e\u0432\u0438\u0442\u0438 \u0434\u0430\u043d\u0456 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430",
+                "tags": [
+                    "\u041a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456"
+                ]
+            },
+            "delete": {
+                "operationId": "UsersController_remove",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0412\u0438\u0434\u0430\u043b\u0438\u0442\u0438 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430 (\u0431\u0435\u0437 \u0456\u0441\u0442\u043e\u0440\u0456\u0457 \u0441\u0435\u0441\u0456\u0439)",
+                "tags": [
+                    "\u041a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456"
+                ]
+            }
+        },
+        "/api/users/{id}/personal-data": {
+            "get": {
+                "operationId": "UsersController_exportPersonalData",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0412\u0438\u0432\u0430\u043d\u0442\u0430\u0436\u0438\u0442\u0438 \u0432\u0441\u0456 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u044c\u043d\u0456 \u0434\u0430\u043d\u0456 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430 (GDPR, \u0441\u0442. 15, 20)",
+                "tags": [
+                    "\u041a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456"
+                ]
+            }
+        },
+        "/api/users/{id}/anonymize": {
+            "post": {
+                "operationId": "UsersController_anonymize",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0410\u043d\u043e\u043d\u0456\u043c\u0456\u0437\u0443\u0432\u0430\u0442\u0438 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u044c\u043d\u0456 \u0434\u0430\u043d\u0456 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430 \u043d\u0430 \u0439\u043e\u0433\u043e \u0437\u0430\u043f\u0438\u0442 (GDPR, \u0441\u0442. 17)",
+                "tags": [
+                    "\u041a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456"
+                ]
+            }
+        },
+        "/api/roles": {
+            "get": {
+                "operationId": "RolesController_findAll",
+                "parameters": [],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0414\u043e\u0432\u0456\u0434\u043d\u0438\u043a \u0440\u043e\u043b\u0435\u0439 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456\u0432",
+                "tags": [
+                    "\u0420\u043e\u043b\u0456"
+                ]
+            }
+        },
+        "/api/devices": {
+            "get": {
+                "operationId": "DevicesController_findAll",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041d\u043e\u043c\u0435\u0440 \u0441\u0442\u043e\u0440\u0456\u043d\u043a\u0438",
+                        "schema": {
+                            "minimum": 1,
+                            "default": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u0456\u0432 \u043d\u0430 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456",
+                        "schema": {
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "ownerId",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "example": 3,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "$ref": "#/components/schemas/DeviceStatus"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041f\u043e\u0448\u0443\u043a \u0437\u0430 \u0441\u0435\u0440\u0456\u0439\u043d\u0438\u043c \u043d\u043e\u043c\u0435\u0440\u043e\u043c \u0430\u0431\u043e \u043d\u0430\u0437\u0432\u043e\u044e",
+                        "schema": {
+                            "example": "HB-",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u043f\u0438\u0441\u043e\u043a \u0430\u043f\u0430\u0440\u0430\u0442\u043d\u0438\u0445 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a\u0456\u0432 (\u0444\u0456\u043b\u044c\u0442\u0440\u0438, \u043f\u0430\u0433\u0456\u043d\u0430\u0446\u0456\u044f)",
+                "tags": [
+                    "\u0410\u043f\u0430\u0440\u0430\u0442\u043d\u0456 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a\u0438"
+                ]
+            },
+            "post": {
+                "operationId": "DevicesController_create",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateDeviceDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0417\u0430\u0440\u0435\u0454\u0441\u0442\u0440\u0443\u0432\u0430\u0442\u0438 \u043f\u0440\u0438\u0441\u0442\u0440\u0456\u0439 (\u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u044c \u043c\u0456\u0441\u0442\u0438\u0442\u044c \u043a\u043b\u044e\u0447 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044e)",
+                "tags": [
+                    "\u0410\u043f\u0430\u0440\u0430\u0442\u043d\u0456 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a\u0438"
+                ]
+            }
+        },
+        "/api/devices/{id}": {
+            "get": {
+                "operationId": "DevicesController_findOne",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u041f\u0440\u0438\u0441\u0442\u0440\u0456\u0439 \u0437\u0430 \u0456\u0434\u0435\u043d\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u043e\u0440\u043e\u043c",
+                "tags": [
+                    "\u0410\u043f\u0430\u0440\u0430\u0442\u043d\u0456 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a\u0438"
+                ]
+            },
+            "put": {
+                "operationId": "DevicesController_update",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateDeviceDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u041e\u043d\u043e\u0432\u0438\u0442\u0438 \u043f\u0440\u0438\u0441\u0442\u0440\u0456\u0439 (\u043d\u0430\u0437\u0432\u0430, \u0432\u043b\u0430\u0441\u043d\u0438\u043a, \u043f\u0440\u043e\u0448\u0438\u0432\u043a\u0430)",
+                "tags": [
+                    "\u0410\u043f\u0430\u0440\u0430\u0442\u043d\u0456 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a\u0438"
+                ]
+            },
+            "delete": {
+                "operationId": "DevicesController_remove",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0412\u0438\u0434\u0430\u043b\u0438\u0442\u0438 \u043f\u0440\u0438\u0441\u0442\u0440\u0456\u0439 (\u0431\u0435\u0437 \u0456\u0441\u0442\u043e\u0440\u0456\u0457 \u043f\u043e\u0434\u0456\u0439 \u0456 \u0441\u0435\u0441\u0456\u0439)",
+                "tags": [
+                    "\u0410\u043f\u0430\u0440\u0430\u0442\u043d\u0456 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a\u0438"
+                ]
+            }
+        },
+        "/api/devices/{id}/revoke": {
+            "patch": {
+                "operationId": "DevicesController_revoke",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0412\u0456\u0434\u043a\u043b\u0438\u043a\u0430\u0442\u0438 \u043a\u043b\u044e\u0447 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044e",
+                "tags": [
+                    "\u0410\u043f\u0430\u0440\u0430\u0442\u043d\u0456 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a\u0438"
+                ]
+            }
+        },
+        "/api/actions": {
+            "get": {
+                "operationId": "ActionsController_findAll",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041d\u043e\u043c\u0435\u0440 \u0441\u0442\u043e\u0440\u0456\u043d\u043a\u0438",
+                        "schema": {
+                            "minimum": 1,
+                            "default": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u0456\u0432 \u043d\u0430 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456",
+                        "schema": {
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "riskLevel",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "$ref": "#/components/schemas/RiskLevel"
+                        }
+                    },
+                    {
+                        "name": "isEnabled",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "example": true,
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "roleId",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041b\u0438\u0448\u0435 \u0434\u0456\u0457, \u0434\u043e\u0437\u0432\u043e\u043b\u0435\u043d\u0456 \u0446\u0456\u0439 \u0440\u043e\u043b\u0456",
+                        "schema": {
+                            "example": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041f\u043e\u0448\u0443\u043a \u0437\u0430 \u043a\u043e\u0434\u043e\u043c \u0430\u0431\u043e \u043d\u0430\u0437\u0432\u043e\u044e",
+                        "schema": {
+                            "example": "order",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "lang",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041c\u043e\u0432\u0430, \u0437\u0430 \u043d\u0430\u0437\u0432\u043e\u044e \u044f\u043a\u043e\u044e \u0441\u043e\u0440\u0442\u0443\u0454\u0442\u044c\u0441\u044f \u0441\u043f\u0438\u0441\u043e\u043a",
+                        "schema": {
+                            "$ref": "#/components/schemas/Locale"
+                        }
+                    },
+                    {
+                        "name": "units",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u043c\u0456\u0440, \u0443 \u044f\u043a\u0456\u0439 \u043f\u043e\u043a\u0430\u0437\u0430\u0442\u0438 \u043e\u0434\u0438\u043d\u0438\u0446\u0456 \u0442\u0430 \u043c\u0435\u0436\u0456 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0456\u0432 (\u043f\u043e\u043b\u0435 display)",
+                        "schema": {
+                            "$ref": "#/components/schemas/MeasurementSystem"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u041a\u0430\u0442\u0430\u043b\u043e\u0433 \u0434\u0456\u0439 \u0437 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0430\u043c\u0438 \u0442\u0430 \u0440\u043e\u043b\u044f\u043c\u0438 (\u0444\u0456\u043b\u044c\u0442\u0440\u0438, \u043f\u0430\u0433\u0456\u043d\u0430\u0446\u0456\u044f)",
+                "tags": [
+                    "\u041a\u0430\u0442\u0430\u043b\u043e\u0433 \u0434\u043e\u0437\u0432\u043e\u043b\u0435\u043d\u0438\u0445 \u0434\u0456\u0439"
+                ]
+            },
+            "post": {
+                "operationId": "ActionsController_create",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateActionDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u0442\u0432\u043e\u0440\u0438\u0442\u0438 \u0434\u0456\u044e \u0437 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0430\u043c\u0438",
+                "tags": [
+                    "\u041a\u0430\u0442\u0430\u043b\u043e\u0433 \u0434\u043e\u0437\u0432\u043e\u043b\u0435\u043d\u0438\u0445 \u0434\u0456\u0439"
+                ]
+            }
+        },
+        "/api/actions/{id}": {
+            "get": {
+                "operationId": "ActionsController_findOne",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0414\u0456\u044f \u0437\u0430 \u0456\u0434\u0435\u043d\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u043e\u0440\u043e\u043c",
+                "tags": [
+                    "\u041a\u0430\u0442\u0430\u043b\u043e\u0433 \u0434\u043e\u0437\u0432\u043e\u043b\u0435\u043d\u0438\u0445 \u0434\u0456\u0439"
+                ]
+            },
+            "put": {
+                "operationId": "ActionsController_update",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateActionDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u041e\u043d\u043e\u0432\u0438\u0442\u0438 \u0434\u0456\u044e (\u043d\u0430\u0437\u0432\u0438, \u0440\u0438\u0437\u0438\u043a, \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0456\u0441\u0442\u044c, \u0440\u043e\u043b\u0456)",
+                "tags": [
+                    "\u041a\u0430\u0442\u0430\u043b\u043e\u0433 \u0434\u043e\u0437\u0432\u043e\u043b\u0435\u043d\u0438\u0445 \u0434\u0456\u0439"
+                ]
+            },
+            "delete": {
+                "operationId": "ActionsController_remove",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0412\u0438\u0434\u0430\u043b\u0438\u0442\u0438 \u0434\u0456\u044e (\u044f\u043a\u0449\u043e \u0457\u0457 \u043d\u0435 \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u043d\u043e \u0432 \u043a\u043e\u043c\u0430\u043d\u0434\u0430\u0445)",
+                "tags": [
+                    "\u041a\u0430\u0442\u0430\u043b\u043e\u0433 \u0434\u043e\u0437\u0432\u043e\u043b\u0435\u043d\u0438\u0445 \u0434\u0456\u0439"
+                ]
+            }
+        },
+        "/api/sessions": {
+            "get": {
+                "operationId": "SessionsController_findAll",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041d\u043e\u043c\u0435\u0440 \u0441\u0442\u043e\u0440\u0456\u043d\u043a\u0438",
+                        "schema": {
+                            "minimum": 1,
+                            "default": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u0456\u0432 \u043d\u0430 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456",
+                        "schema": {
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "userId",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u0406\u0433\u043d\u043e\u0440\u0443\u0454\u0442\u044c\u0441\u044f \u0434\u043b\u044f \u0440\u043e\u043b\u0456 OPERATOR",
+                        "schema": {
+                            "example": 3,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "deviceId",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "example": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "active",
+                        "required": false,
+                        "in": "query",
+                        "description": "true \u2014 \u043b\u0438\u0448\u0435 \u0432\u0456\u0434\u043a\u0440\u0438\u0442\u0456, false \u2014 \u043b\u0438\u0448\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0456",
+                        "schema": {
+                            "example": true,
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0410\u0440\u0445\u0456\u0432 \u0441\u0435\u0441\u0456\u0439 (\u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440 \u0431\u0430\u0447\u0438\u0442\u044c \u043b\u0438\u0448\u0435 \u0432\u043b\u0430\u0441\u043d\u0456)",
+                "tags": [
+                    "\u0421\u0435\u0441\u0456\u0457"
+                ]
+            },
+            "post": {
+                "operationId": "SessionsController_start",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateSessionDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0438 \u0441\u0435\u0441\u0456\u044e \u043f\u043e\u0442\u043e\u0447\u043d\u043e\u0433\u043e \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430",
+                "tags": [
+                    "\u0421\u0435\u0441\u0456\u0457"
+                ]
+            }
+        },
+        "/api/sessions/{id}": {
+            "get": {
+                "operationId": "SessionsController_findOne",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u0435\u0441\u0456\u044f \u0437 \u043a\u043e\u043c\u0430\u043d\u0434\u0430\u043c\u0438",
+                "tags": [
+                    "\u0421\u0435\u0441\u0456\u0457"
+                ]
+            }
+        },
+        "/api/sessions/{id}/end": {
+            "patch": {
+                "operationId": "SessionsController_end",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0417\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u0438 \u0441\u0435\u0441\u0456\u044e",
+                "tags": [
+                    "\u0421\u0435\u0441\u0456\u0457"
+                ]
+            }
+        },
+        "/api/commands": {
+            "get": {
+                "operationId": "CommandsController_findAll",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041d\u043e\u043c\u0435\u0440 \u0441\u0442\u043e\u0440\u0456\u043d\u043a\u0438",
+                        "schema": {
+                            "minimum": 1,
+                            "default": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u0456\u0432 \u043d\u0430 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456",
+                        "schema": {
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "$ref": "#/components/schemas/CommandStatus"
+                        }
+                    },
+                    {
+                        "name": "actionId",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "example": 2,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "sessionId",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "example": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u0421\u0442\u0432\u043e\u0440\u0435\u043d\u0456 \u043d\u0435 \u0440\u0430\u043d\u0456\u0448\u0435 (UTC)",
+                        "schema": {
+                            "format": "date-time",
+                            "example": "2026-11-01T00:00:00Z",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u0421\u0442\u0432\u043e\u0440\u0435\u043d\u0456 \u043d\u0435 \u043f\u0456\u0437\u043d\u0456\u0448\u0435 (UTC)",
+                        "schema": {
+                            "format": "date-time",
+                            "example": "2026-12-31T23:59:59Z",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0416\u0443\u0440\u043d\u0430\u043b \u043a\u043e\u043c\u0430\u043d\u0434 (\u0444\u0456\u043b\u044c\u0442\u0440\u0438 \u0437\u0430 \u0441\u0442\u0430\u043d\u043e\u043c, \u0434\u0456\u0454\u044e, \u0441\u0435\u0441\u0456\u0454\u044e, \u043f\u0435\u0440\u0456\u043e\u0434\u043e\u043c)",
+                "tags": [
+                    "\u041a\u043e\u043c\u0430\u043d\u0434\u0438"
+                ]
+            },
+            "post": {
+                "operationId": "CommandsController_create",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateCommandDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u0437 \u0442\u0430\u043a\u0438\u043c \u043a\u043b\u044e\u0447\u0435\u043c \u0443\u0436\u0435 \u0456\u0441\u043d\u0443\u0454 \u2014 \u043f\u043e\u0432\u0435\u0440\u043d\u0443\u0442\u043e \u043d\u0430\u044f\u0432\u043d\u0443"
+                    },
+                    "201": {
+                        "description": "\u041a\u043e\u043c\u0430\u043d\u0434\u0443 \u0441\u0442\u0432\u043e\u0440\u0435\u043d\u043e"
+                    },
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u0442\u0432\u043e\u0440\u0438\u0442\u0438 \u043a\u043e\u043c\u0430\u043d\u0434\u0443 \u0437 \u043e\u0446\u0456\u043d\u043a\u043e\u044e \u0440\u0438\u0437\u0438\u043a\u0443 (\u0456\u0434\u0435\u043c\u043f\u043e\u0442\u0435\u043d\u0442\u043d\u043e \u0437\u0430 idempotencyKey)",
+                "tags": [
+                    "\u041a\u043e\u043c\u0430\u043d\u0434\u0438"
+                ]
+            }
+        },
+        "/api/commands/{id}": {
+            "get": {
+                "operationId": "CommandsController_findOne",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u0437\u0430 \u0456\u0434\u0435\u043d\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u043e\u0440\u043e\u043c",
+                "tags": [
+                    "\u041a\u043e\u043c\u0430\u043d\u0434\u0438"
+                ]
+            }
+        },
+        "/api/commands/{id}/confirm": {
+            "post": {
+                "operationId": "CommandsController_confirm",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u041f\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0438 \u043a\u043e\u043c\u0430\u043d\u0434\u0443 \u043d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0456 (\u043f\u0456\u0441\u043b\u044f \u0443\u0442\u0440\u0438\u043c\u0430\u043d\u043d\u044f \u0434\u0430\u0442\u0447\u0438\u043a\u0430, \u0440\u0435\u0436\u0438\u043c HOLD_AND_PHONE)",
+                "tags": [
+                    "\u041a\u043e\u043c\u0430\u043d\u0434\u0438"
+                ]
+            }
+        },
+        "/api/commands/{id}/status": {
+            "patch": {
+                "operationId": "CommandsController_updateStatus",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateCommandStatusDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0417\u043c\u0456\u043d\u0438\u0442\u0438 \u0441\u0442\u0430\u043d \u043a\u043e\u043c\u0430\u043d\u0434\u0438 (DISPATCHED, EXECUTED, FAILED, CANCELLED; \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u044e\u0442\u044c\u0441\u044f \u0434\u043e\u0437\u0432\u043e\u043b\u0435\u043d\u0456 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438)",
+                "tags": [
+                    "\u041a\u043e\u043c\u0430\u043d\u0434\u0438"
+                ]
+            }
+        },
+        "/api/settings": {
+            "get": {
+                "operationId": "SettingsController_findAll",
+                "parameters": [],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u0438\u0441\u0442\u0435\u043c\u043d\u0456 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u0431\u0456\u0437\u043d\u0435\u0441-\u043b\u043e\u0433\u0456\u043a\u0438 \u0437\u0456 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f\u043c\u0438 \u0437\u0430 \u0437\u0430\u043c\u043e\u0432\u0447\u0443\u0432\u0430\u043d\u043d\u044f\u043c",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f"
+                ]
+            }
+        },
+        "/api/settings/{key}": {
+            "put": {
+                "operationId": "SettingsController_update",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateSettingDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0417\u043c\u0456\u043d\u0438\u0442\u0438 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f (risk.weights, risk.thresholds, confirmation.ttlSeconds, confirmation.holdMs, workingHours, intent.minConfidence, llm)",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f"
+                ]
+            }
+        },
+        "/api/device/events": {
+            "post": {
+                "operationId": "DeviceEventsController_ingestOne",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DeviceEventDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    },
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439, \u043d\u0435\u0432\u0456\u0434\u043e\u043c\u0438\u0439 \u0430\u0431\u043e \u0432\u0456\u0434\u043a\u043b\u0438\u043a\u0430\u043d\u0438\u0439 \u043a\u043b\u044e\u0447 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044e"
+                    }
+                },
+                "security": [
+                    {
+                        "device-key": []
+                    }
+                ],
+                "summary": "\u041d\u0430\u0434\u0456\u0441\u043b\u0430\u0442\u0438 \u043e\u0434\u043d\u0443 \u043f\u043e\u0434\u0456\u044e \u0432\u0456\u0434 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044e",
+                "tags": [
+                    "\u041f\u043e\u0434\u0456\u0457 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044e (IoT-\u043a\u043b\u0456\u0454\u043d\u0442)"
+                ]
+            }
+        },
+        "/api/device/events/batch": {
+            "post": {
+                "operationId": "DeviceEventsController_ingestBatch",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DeviceEventsBatchDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    },
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439, \u043d\u0435\u0432\u0456\u0434\u043e\u043c\u0438\u0439 \u0430\u0431\u043e \u0432\u0456\u0434\u043a\u043b\u0438\u043a\u0430\u043d\u0438\u0439 \u043a\u043b\u044e\u0447 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044e"
+                    }
+                },
+                "security": [
+                    {
+                        "device-key": []
+                    }
+                ],
+                "summary": "\u041d\u0430\u0434\u0456\u0441\u043b\u0430\u0442\u0438 \u043f\u0430\u043a\u0435\u0442 \u043f\u043e\u0434\u0456\u0439 (\u0434\u043e 100) \u0437 \u0434\u0435\u0434\u0443\u043f\u043b\u0456\u043a\u0430\u0446\u0456\u0454\u044e",
+                "tags": [
+                    "\u041f\u043e\u0434\u0456\u0457 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044e (IoT-\u043a\u043b\u0456\u0454\u043d\u0442)"
+                ]
+            }
+        },
+        "/api/devices/{deviceId}/events": {
+            "get": {
+                "operationId": "DeviceEventsAdminController_findByDevice",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041d\u043e\u043c\u0435\u0440 \u0441\u0442\u043e\u0440\u0456\u043d\u043a\u0438",
+                        "schema": {
+                            "minimum": 1,
+                            "default": 1,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u0456\u0432 \u043d\u0430 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456",
+                        "schema": {
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20,
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "$ref": "#/components/schemas/DeviceEventType"
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "format": "date-time",
+                            "example": "2026-11-01T00:00:00Z",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "format": "date-time",
+                            "example": "2026-12-31T23:59:59Z",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0416\u0443\u0440\u043d\u0430\u043b \u043f\u043e\u0434\u0456\u0439 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044e (\u0444\u0456\u043b\u044c\u0442\u0440\u0438 \u0437\u0430 \u0442\u0438\u043f\u043e\u043c \u0456 \u043f\u0435\u0440\u0456\u043e\u0434\u043e\u043c)",
+                "tags": [
+                    "\u0410\u043f\u0430\u0440\u0430\u0442\u043d\u0456 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a\u0438"
+                ]
+            }
+        },
+        "/api/intents": {
+            "post": {
+                "operationId": "IntentsController_recognize",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RecognizeIntentDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "\u041a\u043e\u043c\u0430\u043d\u0434\u0443 \u0441\u0442\u0432\u043e\u0440\u0435\u043d\u043e"
+                    },
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    },
+                    "422": {
+                        "description": "\u0417\u0430\u043f\u0438\u0442 \u043d\u0435 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0430\u0454 \u0436\u043e\u0434\u043d\u0456\u0439 \u0434\u043e\u0437\u0432\u043e\u043b\u0435\u043d\u0456\u0439 \u0434\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u041f\u0435\u0440\u0435\u0442\u0432\u043e\u0440\u0438\u0442\u0438 \u0442\u0435\u043a\u0441\u0442 \u0437\u0430\u043f\u0438\u0442\u0443 \u043d\u0430 \u043a\u043e\u043c\u0430\u043d\u0434\u0443 \u0437 \u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0443 (LLM \u0430\u0431\u043e \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u0438\u0439 \u0430\u043b\u0433\u043e\u0440\u0438\u0442\u043c), \u043e\u0446\u0456\u043d\u0438\u0442\u0438 \u0440\u0438\u0437\u0438\u043a \u0456 \u0432\u0438\u0437\u043d\u0430\u0447\u0438\u0442\u0438 \u0440\u0435\u0436\u0438\u043c \u043f\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043d\u043d\u044f",
+                "tags": [
+                    "\u0420\u043e\u0437\u043f\u0456\u0437\u043d\u0430\u0432\u0430\u043d\u043d\u044f \u0437\u0430\u043f\u0438\u0442\u0456\u0432"
+                ]
+            }
+        },
+        "/api/analytics/commands": {
+            "get": {
+                "operationId": "AnalyticsController_getCommandStatistics",
+                "parameters": [
+                    {
+                        "name": "from",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041f\u043e\u0447\u0430\u0442\u043e\u043a \u043f\u0435\u0440\u0456\u043e\u0434\u0443 (\u0437\u0430 \u0437\u0430\u043c\u043e\u0432\u0447\u0443\u0432\u0430\u043d\u043d\u044f\u043c \u2014 30 \u0434\u043d\u0456\u0432 \u0442\u043e\u043c\u0443)",
+                        "schema": {
+                            "format": "date-time",
+                            "example": "2026-11-01T00:00:00.000Z",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u041a\u0456\u043d\u0435\u0446\u044c \u043f\u0435\u0440\u0456\u043e\u0434\u0443 (\u0437\u0430 \u0437\u0430\u043c\u043e\u0432\u0447\u0443\u0432\u0430\u043d\u043d\u044f\u043c \u2014 \u0437\u0430\u0440\u0430\u0437)",
+                        "schema": {
+                            "format": "date-time",
+                            "example": "2026-12-31T23:59:59.000Z",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "timeZone",
+                        "required": false,
+                        "in": "query",
+                        "description": "\u0427\u0430\u0441\u043e\u0432\u0438\u0439 \u043f\u043e\u044f\u0441, \u0437\u0430 \u044f\u043a\u0438\u043c \u043a\u043e\u043c\u0430\u043d\u0434\u0438 \u0433\u0440\u0443\u043f\u0443\u044e\u0442\u044c\u0441\u044f \u043f\u043e \u0434\u043d\u044f\u0445 (\u0437\u0430 \u0437\u0430\u043c\u043e\u0432\u0447\u0443\u0432\u0430\u043d\u043d\u044f\u043c \u2014 \u043f\u043e\u044f\u0441 \u043f\u043e\u0442\u043e\u0447\u043d\u043e\u0433\u043e \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430)",
+                        "schema": {
+                            "example": "Europe/Kyiv",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043a\u0430 \u043a\u043e\u043c\u0430\u043d\u0434: \u043f\u043e\u043c\u0438\u043b\u043a\u0438 \u0437\u0430 \u0434\u0456\u044f\u043c\u0438 \u0442\u0430 \u0434\u043d\u044f\u043c\u0438, \u043c\u0435\u0434\u0456\u0430\u043d\u0430 \u0456 95-\u0439 \u043f\u0440\u043e\u0446\u0435\u043d\u0442\u0438\u043b\u044c \u0447\u0430\u0441\u0443 \u0432\u0438\u043a\u043e\u043d\u0430\u043d\u043d\u044f, \u044f\u043a\u0456\u0441\u0442\u044c \u0440\u043e\u0437\u043f\u0456\u0437\u043d\u0430\u0432\u0430\u043d\u043d\u044f",
+                "tags": [
+                    "\u0410\u043d\u0430\u043b\u0456\u0442\u0438\u043a\u0430"
+                ]
+            }
+        },
+        "/api/admin/backups": {
+            "get": {
+                "operationId": "BackupsController_findAll",
+                "parameters": [],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u043f\u0438\u0441\u043e\u043a \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u0438\u0445 \u043a\u043e\u043f\u0456\u0439 \u0431\u0430\u0437\u0438 \u0434\u0430\u043d\u0438\u0445",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u0456 \u043a\u043e\u043f\u0456\u0457"
+                ]
+            },
+            "post": {
+                "operationId": "BackupsController_create",
+                "parameters": [],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u0442\u0432\u043e\u0440\u0438\u0442\u0438 \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u0443 \u043a\u043e\u043f\u0456\u044e \u0431\u0430\u0437\u0438 \u0434\u0430\u043d\u0438\u0445 \u0456 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u044c",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u0456 \u043a\u043e\u043f\u0456\u0457"
+                ]
+            }
+        },
+        "/api/admin/backups/{name}": {
+            "get": {
+                "operationId": "BackupsController_download",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0417\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0438\u0442\u0438 \u0444\u0430\u0439\u043b \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0457 \u043a\u043e\u043f\u0456\u0457",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u0456 \u043a\u043e\u043f\u0456\u0457"
+                ]
+            }
+        },
+        "/api/admin/backups/{name}/restore": {
+            "post": {
+                "operationId": "BackupsController_restore",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0412\u0456\u0434\u043d\u043e\u0432\u0438\u0442\u0438 \u0431\u0430\u0437\u0443 \u0434\u0430\u043d\u0438\u0445 \u0437 \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0457 \u043a\u043e\u043f\u0456\u0457 (\u043f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u044e\u0442\u044c\u0441\u044f \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044c\u043d\u0430 \u0441\u0443\u043c\u0430 \u0442\u0430 \u0432\u0435\u0440\u0441\u0456\u044f \u0441\u0445\u0435\u043c\u0438)",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u0456 \u043a\u043e\u043f\u0456\u0457"
+                ]
+            }
+        },
+        "/api/admin/export": {
+            "get": {
+                "operationId": "TransferController_exportData",
+                "parameters": [],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0415\u043a\u0441\u043f\u043e\u0440\u0442\u0443\u0432\u0430\u0442\u0438 \u043a\u0430\u0442\u0430\u043b\u043e\u0433 \u0434\u0456\u0439 \u0456 \u0441\u0438\u0441\u0442\u0435\u043c\u043d\u0456 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u0432 JSON",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u0435\u043a\u0441\u043f\u043e\u0440\u0442 \u0442\u0430 \u0456\u043c\u043f\u043e\u0440\u0442"
+                ]
+            }
+        },
+        "/api/admin/import": {
+            "post": {
+                "operationId": "TransferController_importData",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ImportDataDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0406\u043c\u043f\u043e\u0440\u0442\u0443\u0432\u0430\u0442\u0438 \u043a\u0430\u0442\u0430\u043b\u043e\u0433 \u0434\u0456\u0439 \u0456 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u0437 JSON (\u043e\u0434\u043d\u0430 \u0442\u0440\u0430\u043d\u0437\u0430\u043a\u0446\u0456\u044f)",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u0435\u043a\u0441\u043f\u043e\u0440\u0442 \u0442\u0430 \u0456\u043c\u043f\u043e\u0440\u0442"
+                ]
+            }
+        },
+        "/api/admin/certificates": {
+            "get": {
+                "operationId": "CertificatesController_findAll",
+                "parameters": [],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u0438 \u0437\u0456 \u0441\u0442\u0440\u043e\u043a\u043e\u043c \u0434\u0456\u0457 \u0442\u0430 \u0441\u0442\u0430\u043d\u043e\u043c (VALID, EXPIRING_SOON \u2026)",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u0438"
+                ]
+            },
+            "post": {
+                "operationId": "CertificatesController_upload",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UploadCertificateDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0417\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0438\u0442\u0438 \u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442 X.509 \u0456 \u0437\u0430\u043a\u0440\u0438\u0442\u0438\u0439 \u043a\u043b\u044e\u0447 \u0443 \u0444\u043e\u0440\u043c\u0430\u0442\u0456 PEM",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u0438"
+                ]
+            }
+        },
+        "/api/admin/certificates/{id}": {
+            "delete": {
+                "operationId": "CertificatesController_remove",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0412\u0438\u0434\u0430\u043b\u0438\u0442\u0438 \u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u0438"
+                ]
+            }
+        },
+        "/api/admin/status": {
+            "get": {
+                "operationId": "SystemStatusController_getStatus",
+                "parameters": [],
+                "responses": {
+                    "401": {
+                        "description": "\u0412\u0456\u0434\u0441\u0443\u0442\u043d\u0456\u0439 \u0430\u0431\u043e \u043d\u0435\u0434\u0456\u0439\u0441\u043d\u0438\u0439 JWT-\u0442\u043e\u043a\u0435\u043d"
+                    },
+                    "403": {
+                        "description": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "summary": "\u0421\u0442\u0430\u043d \u0441\u0438\u0441\u0442\u0435\u043c\u0438: \u0411\u0414, \u0430\u043a\u0442\u0438\u0432\u043d\u0456 \u0441\u0435\u0441\u0456\u0457, \u043a\u043e\u043c\u0430\u043d\u0434\u0438 \u0442\u0430 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u0457, \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u0456 \u043a\u043e\u043f\u0456\u0457, \u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u0438, \u043c\u043e\u0432\u043d\u0430 \u043c\u043e\u0434\u0435\u043b\u044c",
+                "tags": [
+                    "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f: \u043c\u043e\u043d\u0456\u0442\u043e\u0440\u0438\u043d\u0433"
+                ]
+            }
+        }
+    },
+    "info": {
+        "title": "Allowed Actions API",
+        "description": "REST API \u0441\u0435\u0440\u0432\u0435\u0440\u043d\u043e\u0457 \u0447\u0430\u0441\u0442\u0438\u043d\u0438 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043d\u043e\u0457 \u0441\u0438\u0441\u0442\u0435\u043c\u0438 \u043a\u0435\u0440\u0443\u0432\u0430\u043d\u043d\u044f \u0434\u043e\u0437\u0432\u043e\u043b\u0435\u043d\u0438\u043c\u0438 \u0434\u0456\u044f\u043c\u0438 \u043c\u043e\u0431\u0456\u043b\u044c\u043d\u043e\u0433\u043e \u0437\u0430\u0441\u0442\u043e\u0441\u0443\u043d\u043a\u0443 \u0447\u0435\u0440\u0435\u0437 \u0430\u043f\u0430\u0440\u0430\u0442\u043d\u0438\u0439 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a. \u041c\u043e\u0432\u0430 \u043f\u043e\u0432\u0456\u0434\u043e\u043c\u043b\u0435\u043d\u044c: \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043e\u043a Accept-Language (uk, en).",
+        "version": "1.1",
+        "contact": {}
+    },
+    "tags": [],
+    "servers": [],
+    "components": {
+        "securitySchemes": {
+            "bearer": {
+                "scheme": "bearer",
+                "bearerFormat": "JWT",
+                "type": "http"
+            },
+            "device-key": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "X-Device-Key"
+            }
+        },
+        "schemas": {
+            "LoginDto": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "example": "admin@example.com"
+                    },
+                    "password": {
+                        "type": "string",
+                        "example": "Admin123!"
+                    }
+                },
+                "required": [
+                    "email",
+                    "password"
+                ]
+            },
+            "Locale": {
+                "type": "string",
+                "enum": [
+                    "uk",
+                    "en"
+                ]
+            },
+            "MeasurementSystem": {
+                "type": "string",
+                "enum": [
+                    "METRIC",
+                    "US",
+                    "IMPERIAL"
+                ]
+            },
+            "CreateUserDto": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "example": "new.operator@example.com"
+                    },
+                    "password": {
+                        "type": "string",
+                        "example": "Operator123!",
+                        "minLength": 8
+                    },
+                    "fullName": {
+                        "type": "string",
+                        "example": "\u041f\u0435\u0442\u0440\u043e \u0406\u0432\u0430\u043d\u0435\u043d\u043a\u043e"
+                    },
+                    "roleId": {
+                        "type": "number",
+                        "example": 1,
+                        "description": "\u0406\u0434\u0435\u043d\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u043e\u0440 \u0440\u043e\u043b\u0456 (\u0434\u0438\u0432. GET /api/roles)"
+                    },
+                    "locale": {
+                        "default": "uk",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Locale"
+                            }
+                        ]
+                    },
+                    "timeZone": {
+                        "type": "string",
+                        "example": "Europe/Kyiv",
+                        "default": "Europe/Kyiv"
+                    },
+                    "measurementSystem": {
+                        "default": "METRIC",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MeasurementSystem"
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "email",
+                    "password",
+                    "fullName",
+                    "roleId"
+                ]
+            },
+            "UpdateUserDto": {
+                "type": "object",
+                "properties": {
+                    "fullName": {
+                        "type": "string",
+                        "example": "\u041f\u0435\u0442\u0440\u043e \u0406\u0432\u0430\u043d\u0435\u043d\u043a\u043e"
+                    },
+                    "roleId": {
+                        "type": "number",
+                        "example": 1
+                    },
+                    "locale": {
+                        "example": "en",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Locale"
+                            }
+                        ]
+                    },
+                    "timeZone": {
+                        "type": "string",
+                        "example": "Europe/London"
+                    },
+                    "isActive": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "measurementSystem": {
+                        "description": "\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u043c\u0456\u0440 (\u044f\u043a\u0449\u043e \u043d\u0435 \u043f\u0435\u0440\u0435\u0434\u0430\u043d\u043e \u2014 \u0431\u0435\u0437 \u0437\u043c\u0456\u043d)",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MeasurementSystem"
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "fullName",
+                    "roleId",
+                    "locale",
+                    "timeZone",
+                    "isActive"
+                ]
+            },
+            "DeviceStatus": {
+                "type": "string",
+                "enum": [
+                    "ACTIVE",
+                    "REVOKED"
+                ]
+            },
+            "CreateDeviceDto": {
+                "type": "object",
+                "properties": {
+                    "serialNumber": {
+                        "type": "string",
+                        "example": "HB-0003",
+                        "description": "\u0421\u0435\u0440\u0456\u0439\u043d\u0438\u0439 \u043d\u043e\u043c\u0435\u0440: \u0432\u0435\u043b\u0438\u043a\u0456 \u043b\u0430\u0442\u0438\u043d\u0441\u044c\u043a\u0456 \u043b\u0456\u0442\u0435\u0440\u0438, \u0446\u0438\u0444\u0440\u0438, \u0434\u0435\u0444\u0456\u0441"
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "\u041f\u043e\u043c\u0456\u0447\u043d\u0438\u043a \u0441\u043a\u043b\u0430\u0434\u0443 \u21162"
+                    },
+                    "ownerId": {
+                        "type": "number",
+                        "example": 3,
+                        "description": "\u041a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447, \u0437\u0430 \u044f\u043a\u0438\u043c \u0437\u0430\u043a\u0440\u0456\u043f\u043b\u0435\u043d\u043e \u043f\u0440\u0438\u0441\u0442\u0440\u0456\u0439"
+                    },
+                    "firmwareVersion": {
+                        "type": "string",
+                        "example": "1.0.0"
+                    }
+                },
+                "required": [
+                    "serialNumber",
+                    "name"
+                ]
+            },
+            "UpdateDeviceDto": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "\u041f\u043e\u043c\u0456\u0447\u043d\u0438\u043a \u0441\u043a\u043b\u0430\u0434\u0443 \u21161 (\u0437\u043c\u0456\u043d\u0430 \u0411)"
+                    },
+                    "ownerId": {
+                        "type": "object",
+                        "example": 3,
+                        "nullable": true
+                    },
+                    "firmwareVersion": {
+                        "type": "object",
+                        "example": "1.1.0",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "name"
+                ]
+            },
+            "RiskLevel": {
+                "type": "string",
+                "enum": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH"
+                ]
+            },
+            "ParameterType": {
+                "type": "string",
+                "enum": [
+                    "INTEGER",
+                    "NUMBER",
+                    "STRING",
+                    "BOOLEAN"
+                ]
+            },
+            "ActionParameterDto": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "example": "quantity",
+                        "description": "\u041a\u043e\u0434 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0430 (\u043b\u0430\u0442\u0438\u043d\u0438\u0446\u044f, camelCase)"
+                    },
+                    "nameUk": {
+                        "type": "string",
+                        "example": "\u041a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c"
+                    },
+                    "nameEn": {
+                        "type": "string",
+                        "example": "Quantity"
+                    },
+                    "type": {
+                        "example": "INTEGER",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ParameterType"
+                            }
+                        ]
+                    },
+                    "unit": {
+                        "type": "string",
+                        "example": "pcs",
+                        "description": "\u041e\u0434\u0438\u043d\u0438\u0446\u044f \u0432\u0438\u043c\u0456\u0440\u044e\u0432\u0430\u043d\u043d\u044f"
+                    },
+                    "minValue": {
+                        "type": "number",
+                        "example": 1
+                    },
+                    "maxValue": {
+                        "type": "number",
+                        "example": 500
+                    },
+                    "isRequired": {
+                        "type": "boolean",
+                        "example": true,
+                        "default": true
+                    }
+                },
+                "required": [
+                    "code",
+                    "nameUk",
+                    "nameEn",
+                    "type"
+                ]
+            },
+            "CreateActionDto": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "example": "stock.write_off",
+                        "description": "\u0423\u043d\u0456\u043a\u0430\u043b\u044c\u043d\u0438\u0439 \u043a\u043e\u0434 \u0434\u0456\u0457 (\u043b\u0430\u0442\u0438\u043d\u0438\u0446\u044f, \u043a\u0440\u0430\u043f\u043a\u0430 \u2014 \u0440\u043e\u0437\u0434\u0456\u043b\u044c\u043d\u0438\u043a)"
+                    },
+                    "nameUk": {
+                        "type": "string",
+                        "example": "\u0421\u043f\u0438\u0441\u0430\u0442\u0438 \u0442\u043e\u0432\u0430\u0440"
+                    },
+                    "nameEn": {
+                        "type": "string",
+                        "example": "Write off item"
+                    },
+                    "riskLevel": {
+                        "example": "HIGH",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RiskLevel"
+                            }
+                        ]
+                    },
+                    "isEnabled": {
+                        "type": "boolean",
+                        "example": true,
+                        "default": true
+                    },
+                    "roleIds": {
+                        "example": [
+                            1,
+                            3
+                        ],
+                        "description": "\u0420\u043e\u043b\u0456, \u044f\u043a\u0438\u043c \u0434\u043e\u0437\u0432\u043e\u043b\u0435\u043d\u043e \u0432\u0438\u043a\u043e\u043d\u0443\u0432\u0430\u0442\u0438 \u0434\u0456\u044e",
+                        "type": "array",
+                        "items": {
+                            "type": "number"
+                        }
+                    },
+                    "parameters": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActionParameterDto"
+                        }
+                    },
+                    "keywords": {
+                        "example": [
+                            "\u0441\u043f\u0438\u0441\u0430\u0442\u0438",
+                            "\u0441\u043f\u0438\u0441\u0430\u043d\u043d\u044f",
+                            "write off"
+                        ],
+                        "description": "\u041a\u043b\u044e\u0447\u043e\u0432\u0456 \u0441\u043b\u043e\u0432\u0430 \u0434\u043b\u044f \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0433\u043e \u0440\u043e\u0437\u043f\u0456\u0437\u043d\u0430\u0432\u0430\u043d\u043d\u044f \u0437\u0430\u043f\u0438\u0442\u0456\u0432",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "code",
+                    "nameUk",
+                    "nameEn",
+                    "riskLevel",
+                    "roleIds",
+                    "parameters"
+                ]
+            },
+            "UpdateActionDto": {
+                "type": "object",
+                "properties": {
+                    "nameUk": {
+                        "type": "string",
+                        "example": "\u0421\u043f\u0438\u0441\u0430\u0442\u0438 \u043f\u043e\u0448\u043a\u043e\u0434\u0436\u0435\u043d\u0438\u0439 \u0442\u043e\u0432\u0430\u0440"
+                    },
+                    "nameEn": {
+                        "type": "string",
+                        "example": "Write off damaged item"
+                    },
+                    "riskLevel": {
+                        "example": "HIGH",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RiskLevel"
+                            }
+                        ]
+                    },
+                    "isEnabled": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "roleIds": {
+                        "example": [
+                            3
+                        ],
+                        "type": "array",
+                        "items": {
+                            "type": "number"
+                        }
+                    },
+                    "keywords": {
+                        "example": [
+                            "\u0441\u043f\u0438\u0441\u0430\u0442\u0438",
+                            "write off"
+                        ],
+                        "description": "\u041d\u043e\u0432\u0438\u0439 \u043d\u0430\u0431\u0456\u0440 \u043a\u043b\u044e\u0447\u043e\u0432\u0438\u0445 \u0441\u043b\u0456\u0432 (\u044f\u043a\u0449\u043e \u043d\u0435 \u043f\u0435\u0440\u0435\u0434\u0430\u043d\u043e \u2014 \u0431\u0435\u0437 \u0437\u043c\u0456\u043d)",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "nameUk",
+                    "nameEn",
+                    "riskLevel",
+                    "isEnabled",
+                    "roleIds"
+                ]
+            },
+            "CreateSessionDto": {
+                "type": "object",
+                "properties": {
+                    "deviceId": {
+                        "type": "number",
+                        "example": 1,
+                        "description": "\u0410\u043f\u0430\u0440\u0430\u0442\u043d\u0438\u0439 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a, \u0447\u0435\u0440\u0435\u0437 \u044f\u043a\u0438\u0439 \u043f\u0440\u0430\u0446\u044e\u0454 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447"
+                    }
+                }
+            },
+            "CommandStatus": {
+                "type": "string",
+                "enum": [
+                    "CREATED",
+                    "PENDING_CONFIRMATION",
+                    "CONFIRMED",
+                    "DISPATCHED",
+                    "EXECUTED",
+                    "FAILED",
+                    "CANCELLED",
+                    "EXPIRED"
+                ]
+            },
+            "CommandParameterValueDto": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "example": "quantity"
+                    },
+                    "value": {
+                        "type": "string",
+                        "example": "12",
+                        "description": "\u0417\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u0443 \u0442\u0435\u043a\u0441\u0442\u043e\u0432\u043e\u043c\u0443 \u0432\u0438\u0433\u043b\u044f\u0434\u0456"
+                    },
+                    "unit": {
+                        "type": "string",
+                        "example": "lb",
+                        "description": "\u041e\u0434\u0438\u043d\u0438\u0446\u044f \u0432\u0432\u0435\u0434\u0435\u043d\u043e\u0433\u043e \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f, \u044f\u043a\u0449\u043e \u0432\u043e\u043d\u0430 \u0432\u0456\u0434\u0440\u0456\u0437\u043d\u044f\u0454\u0442\u044c\u0441\u044f \u0432\u0456\u0434 \u043e\u0434\u0438\u043d\u0438\u0446\u0456 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0430 (\u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u0431\u0443\u0434\u0435 \u043f\u0435\u0440\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043e, \u043d\u0430\u043f\u0440\u0438\u043a\u043b\u0430\u0434 lb \u2192 kg)"
+                    }
+                },
+                "required": [
+                    "code",
+                    "value"
+                ]
+            },
+            "CreateCommandDto": {
+                "type": "object",
+                "properties": {
+                    "sessionId": {
+                        "type": "number",
+                        "example": 2,
+                        "description": "\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0430 \u0441\u0435\u0441\u0456\u044f \u043f\u043e\u0442\u043e\u0447\u043d\u043e\u0433\u043e \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430"
+                    },
+                    "actionId": {
+                        "type": "number",
+                        "example": 2,
+                        "description": "\u0414\u0456\u044f \u0437 \u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0443 (\u043d\u0430\u043f\u0440\u0438\u043a\u043b\u0430\u0434, stock.set_quantity)"
+                    },
+                    "idempotencyKey": {
+                        "type": "string",
+                        "example": "demo-cmd-0001",
+                        "description": "\u041a\u043b\u044e\u0447 \u0456\u0434\u0435\u043c\u043f\u043e\u0442\u0435\u043d\u0442\u043d\u043e\u0441\u0442\u0456, \u0443\u043d\u0456\u043a\u0430\u043b\u044c\u043d\u0438\u0439 \u0434\u043b\u044f \u043a\u043e\u043c\u0430\u043d\u0434\u0438"
+                    },
+                    "requestText": {
+                        "type": "string",
+                        "example": "\u0437\u043c\u0456\u043d\u0438 \u043a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c SKU-778 \u043d\u0430 \u0434\u0432\u0430\u043d\u0430\u0434\u0446\u044f\u0442\u044c"
+                    },
+                    "parameters": {
+                        "example": [
+                            {
+                                "code": "sku",
+                                "value": "SKU-778"
+                            },
+                            {
+                                "code": "quantity",
+                                "value": "12"
+                            }
+                        ],
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CommandParameterValueDto"
+                        }
+                    }
+                },
+                "required": [
+                    "sessionId",
+                    "actionId",
+                    "idempotencyKey",
+                    "parameters"
+                ]
+            },
+            "UpdateCommandStatusDto": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "example": "CONFIRMED",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/CommandStatus"
+                            }
+                        ]
+                    },
+                    "resultCode": {
+                        "type": "string",
+                        "example": "OK",
+                        "description": "\u041a\u043e\u0434 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u0443 \u0432\u0456\u0434 \u043c\u043e\u0431\u0456\u043b\u044c\u043d\u043e\u0433\u043e \u0437\u0430\u0441\u0442\u043e\u0441\u0443\u043d\u043a\u0443"
+                    }
+                },
+                "required": [
+                    "status"
+                ]
+            },
+            "UpdateSettingDto": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "object",
+                        "example": {
+                            "tap": 0.3,
+                            "hold": 0.45
+                        },
+                        "description": "\u0427\u0438\u0441\u043b\u043e \u0430\u0431\u043e \u043e\u0431\u2019\u0454\u043a\u0442; \u043f\u0440\u0430\u0432\u0438\u043b\u0430 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u043a\u0438 \u043e\u043f\u0438\u0441\u0430\u043d\u043e \u0434\u043b\u044f \u043a\u043e\u0436\u043d\u043e\u0433\u043e \u043a\u043b\u044e\u0447\u0430 \u043e\u043a\u0440\u0435\u043c\u043e"
+                    }
+                },
+                "required": [
+                    "value"
+                ]
+            },
+            "DeviceEventType": {
+                "type": "string",
+                "enum": [
+                    "BUTTON_SHORT",
+                    "BUTTON_DOUBLE",
+                    "BUTTON_LONG",
+                    "TOUCH_TAP",
+                    "TOUCH_HOLD",
+                    "ENCODER_TURN",
+                    "COMMAND_RESULT"
+                ]
+            },
+            "DeviceEventDto": {
+                "type": "object",
+                "properties": {
+                    "eventUid": {
+                        "type": "string",
+                        "example": "HB-0001-000006",
+                        "description": "\u0423\u043d\u0456\u043a\u0430\u043b\u044c\u043d\u0438\u0439 \u0456\u0434\u0435\u043d\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u043e\u0440 \u043f\u043e\u0434\u0456\u0457 \u043d\u0430 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u0457"
+                    },
+                    "seq": {
+                        "type": "number",
+                        "example": 6,
+                        "description": "\u041f\u043e\u0440\u044f\u0434\u043a\u043e\u0432\u0438\u0439 \u043d\u043e\u043c\u0435\u0440 \u043f\u043e\u0434\u0456\u0457 (\u043b\u0456\u0447\u0438\u043b\u044c\u043d\u0438\u043a \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044e)"
+                    },
+                    "type": {
+                        "example": "BUTTON_SHORT",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/DeviceEventType"
+                            }
+                        ]
+                    },
+                    "value": {
+                        "type": "number",
+                        "example": 2,
+                        "description": "\u041a\u0440\u043e\u043a\u0438 \u0435\u043d\u043a\u043e\u0434\u0435\u0440\u0430, \u0442\u0440\u0438\u0432\u0430\u043b\u0456\u0441\u0442\u044c \u0443\u0442\u0440\u0438\u043c\u0430\u043d\u043d\u044f (\u043c\u0441) \u0430\u0431\u043e \u043a\u043e\u0434 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u0443"
+                    },
+                    "commandId": {
+                        "type": "number",
+                        "example": 1,
+                        "description": "\u041a\u043e\u043c\u0430\u043d\u0434\u0430, \u0434\u043e \u044f\u043a\u043e\u0457 \u043d\u0430\u043b\u0435\u0436\u0438\u0442\u044c \u043f\u043e\u0434\u0456\u044f"
+                    },
+                    "occurredAt": {
+                        "type": "string",
+                        "example": "2026-11-22T09:15:00.000Z",
+                        "description": "\u0427\u0430\u0441 \u043f\u043e\u0434\u0456\u0457 \u043d\u0430 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u0457 (UTC, ISO 8601)"
+                    }
+                },
+                "required": [
+                    "eventUid",
+                    "seq",
+                    "type",
+                    "occurredAt"
+                ]
+            },
+            "DeviceEventsBatchDto": {
+                "type": "object",
+                "properties": {
+                    "events": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/DeviceEventDto"
+                        }
+                    }
+                },
+                "required": [
+                    "events"
+                ]
+            },
+            "RecognizeIntentDto": {
+                "type": "object",
+                "properties": {
+                    "sessionId": {
+                        "type": "number",
+                        "example": 2,
+                        "description": "\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0430 \u0441\u0435\u0441\u0456\u044f \u043f\u043e\u0442\u043e\u0447\u043d\u043e\u0433\u043e \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430"
+                    },
+                    "text": {
+                        "type": "string",
+                        "example": "\u0437\u043c\u0456\u043d\u0438 \u043a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c SKU-778 \u043d\u0430 \u0434\u0432\u0430\u043d\u0430\u0434\u0446\u044f\u0442\u044c",
+                        "description": "\u0422\u0435\u043a\u0441\u0442 \u0433\u043e\u043b\u043e\u0441\u043e\u0432\u043e\u0433\u043e \u0437\u0430\u043f\u0438\u0442\u0443 (\u0430\u0443\u0434\u0456\u043e \u043d\u0430 \u0441\u0435\u0440\u0432\u0435\u0440 \u043d\u0435 \u043f\u0435\u0440\u0435\u0434\u0430\u0454\u0442\u044c\u0441\u044f)"
+                    },
+                    "idempotencyKey": {
+                        "type": "string",
+                        "example": "intent-0001",
+                        "description": "\u041a\u043b\u044e\u0447 \u0456\u0434\u0435\u043c\u043f\u043e\u0442\u0435\u043d\u0442\u043d\u043e\u0441\u0442\u0456 \u043a\u043e\u043c\u0430\u043d\u0434\u0438, \u044f\u043a\u0430 \u0431\u0443\u0434\u0435 \u0441\u0442\u0432\u043e\u0440\u0435\u043d\u0430"
+                    }
+                },
+                "required": [
+                    "sessionId",
+                    "text",
+                    "idempotencyKey"
+                ]
+            },
+            "ImportActionDto": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "example": "stock.write_off"
+                    },
+                    "nameUk": {
+                        "type": "string",
+                        "example": "\u0421\u043f\u0438\u0441\u0430\u0442\u0438 \u0442\u043e\u0432\u0430\u0440"
+                    },
+                    "nameEn": {
+                        "type": "string",
+                        "example": "Write off item"
+                    },
+                    "riskLevel": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RiskLevel"
+                            }
+                        ]
+                    },
+                    "isEnabled": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "roles": {
+                        "type": "array",
+                        "example": [
+                            "OPERATOR"
+                        ],
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "OPERATOR",
+                                "CATALOG_ADMIN",
+                                "SYSTEM_ADMIN"
+                            ]
+                        }
+                    },
+                    "keywords": {
+                        "example": [
+                            "\u0441\u043f\u0438\u0441\u0430\u0442\u0438",
+                            "write off"
+                        ],
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "parameters": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActionParameterDto"
+                        }
+                    }
+                },
+                "required": [
+                    "code",
+                    "nameUk",
+                    "nameEn",
+                    "riskLevel",
+                    "isEnabled",
+                    "roles",
+                    "keywords",
+                    "parameters"
+                ]
+            },
+            "ImportDataDto": {
+                "type": "object",
+                "properties": {
+                    "format": {
+                        "type": "string",
+                        "example": "allowed-actions-catalog"
+                    },
+                    "version": {
+                        "type": "number",
+                        "example": 1
+                    },
+                    "exportedAt": {
+                        "type": "string",
+                        "example": "2026-12-09T18:00:00.000Z"
+                    },
+                    "actions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ImportActionDto"
+                        }
+                    },
+                    "settings": {
+                        "type": "object",
+                        "example": {
+                            "confirmation.ttlSeconds": 60
+                        },
+                        "description": "\u041d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f: \u043a\u043b\u044e\u0447 \u2192 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f"
+                    }
+                },
+                "required": [
+                    "format",
+                    "version",
+                    "actions"
+                ]
+            },
+            "UploadCertificateDto": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "api-localhost"
+                    },
+                    "certificatePem": {
+                        "type": "string",
+                        "example": "-----BEGIN CERTIFICATE-----\n\u2026\n-----END CERTIFICATE-----"
+                    },
+                    "privateKeyPem": {
+                        "type": "string",
+                        "example": "-----BEGIN PRIVATE KEY-----\n\u2026\n-----END PRIVATE KEY-----",
+                        "description": "\u0417\u0431\u0435\u0440\u0456\u0433\u0430\u0454\u0442\u044c\u0441\u044f \u043b\u0438\u0448\u0435 \u0432 \u0437\u0430\u0448\u0438\u0444\u0440\u043e\u0432\u0430\u043d\u043e\u043c\u0443 \u0432\u0438\u0433\u043b\u044f\u0434\u0456"
+                    }
+                },
+                "required": [
+                    "name",
+                    "certificatePem"
+                ]
+            }
+        }
+    }
+}

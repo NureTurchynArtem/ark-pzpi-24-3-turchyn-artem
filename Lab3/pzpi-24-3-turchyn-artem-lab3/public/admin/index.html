@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Allowed Actions</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header class="header">
+      <strong data-i18n="title"></strong>
+      <span class="header__spacer"></span>
+      <label>
+        <span data-i18n="language"></span>
+        <select id="language">
+          <option value="uk">Українська</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <span id="user-info"></span>
+      <button id="logout" class="hidden" data-i18n="logout"></button>
+    </header>
+
+    <div id="message" class="message hidden"></div>
+
+    <!-- Вхід -->
+    <section id="login-view" class="card login">
+      <h2 data-i18n="login"></h2>
+      <form id="login-form">
+        <input id="email" type="email" data-i18n-placeholder="emailPlaceholder" required />
+        <input id="password" type="password" data-i18n-placeholder="passwordPlaceholder" required />
+        <button type="submit" data-i18n="signIn"></button>
+      </form>
+      <p class="muted" data-i18n="demoAccounts"></p>
+      <button data-demo="admin@example.com:Admin123!">admin</button>
+      <button data-demo="catalog@example.com:Catalog123!">catalog</button>
+      <button data-demo="operator@example.com:Operator123!">operator</button>
+    </section>
+
+    <main id="app-view" class="hidden">
+      <nav id="tabs" class="tabs"></nav>
+
+      <!-- Запит → команда -->
+      <section id="tab-intent" class="tab">
+        <div class="card">
+          <h2 data-i18n="intentTitle"></h2>
+          <div class="row">
+            <label><span data-i18n="deviceId"></span> <input id="device-id" type="number" value="1" /></label>
+            <label><span data-i18n="deviceKey"></span> <input id="device-key" size="52" value="dk_demo_hb0001_0000000000000000000000000000000000" /></label>
+            <button id="open-session" data-i18n="openSession"></button>
+            <span id="session-info" class="muted"></span>
+          </div>
+          <form id="intent-form" class="row">
+            <input id="intent-text" size="60" autocomplete="off" data-i18n-placeholder="intentPlaceholder" required />
+            <button type="submit" data-i18n="recognize"></button>
+          </form>
+          <div id="intent-result"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="recentCommands"></h2>
+          <button id="reload-commands" data-i18n="refresh"></button>
+          <div id="commands-list"></div>
+        </div>
+      </section>
+
+      <!-- Каталог -->
+      <section id="tab-catalog" class="tab">
+        <div class="card">
+          <h2 data-i18n="catalogTitle"></h2>
+          <label>
+            <span data-i18n="units"></span>
+            <select id="units">
+              <option value="METRIC">METRIC</option>
+              <option value="US">US</option>
+              <option value="IMPERIAL">IMPERIAL</option>
+            </select>
+          </label>
+          <div id="catalog-list"></div>
+        </div>
+      </section>
+
+      <!-- Статистика -->
+      <section id="tab-stats" class="tab">
+        <div class="card">
+          <h2 data-i18n="statsTitle"></h2>
+          <div class="row">
+            <label><span data-i18n="periodDays"></span> <input id="stats-days" type="number" value="30" min="1" /></label>
+            <label><span data-i18n="timeZone"></span> <input id="stats-tz" value="Europe/Kyiv" /></label>
+            <button id="load-stats" data-i18n="refresh"></button>
+          </div>
+          <div id="stats-result"></div>
+        </div>
+      </section>
+
+      <!-- Адміністрування -->
+      <section id="tab-admin" class="tab">
+        <div class="card">
+          <h2 data-i18n="statusTitle"></h2>
+          <button id="load-status" data-i18n="refresh"></button>
+          <div id="status-result"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="settingsTitle"></h2>
+          <div id="settings-list"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="backupsTitle"></h2>
+          <button id="create-backup" data-i18n="createBackup"></button>
+          <div id="backups-list"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="transferTitle"></h2>
+          <button id="export-data" data-i18n="exportData"></button>
+          <label class="file-label"><span data-i18n="importData"></span> <input id="import-file" type="file" accept="application/json" /></label>
+          <pre id="import-result"></pre>
+        </div>
+        <div class="card">
+          <h2 data-i18n="certificatesTitle"></h2>
+          <form id="certificate-form" class="column">
+            <input id="certificate-name" autocomplete="off" placeholder="api-localhost" required />
+            <textarea id="certificate-pem" rows="4" placeholder="-----BEGIN CERTIFICATE-----" required></textarea>
+            <textarea id="certificate-key" rows="4" data-i18n-placeholder="keyPlaceholder"></textarea>
+            <button type="submit" data-i18n="upload"></button>
+          </form>
+          <div id="certificates-list"></div>
+        </div>
+      </section>
+
+      <!-- Користувачі та GDPR -->
+      <section id="tab-users" class="tab">
+        <div class="card">
+          <h2 data-i18n="usersTitle"></h2>
+          <div id="users-list"></div>
+        </div>
+      </section>
+
+      <!-- Журнал аудиту -->
+      <section id="tab-audit" class="tab">
+        <div class="card">
+          <h2 data-i18n="auditTitle"></h2>
+          <button id="load-audit" data-i18n="refresh"></button>
+          <div id="audit-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
