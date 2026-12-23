@@ -1,0 +1,2911 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Перевірити роботу сервера та з’єднання з БД",
+        "tags": [
+          "Стан сервера"
+        ]
+      }
+    },
+    "/api/locales": {
+      "get": {
+        "operationId": "LocalesController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Підтримувані локалі: кодування, напрям тексту, формати дати і чисел, система мір; перелік одиниць вимірювання",
+        "tags": [
+          "Локалізація"
+        ]
+      }
+    },
+    "/api/audit-logs": {
+      "get": {
+        "operationId": "AuditController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Номер сторінки",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Кількість записів на сторінці",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "Хто виконав операцію",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "entityType",
+            "required": false,
+            "in": "query",
+            "description": "Тип сутності: User, Device, Action",
+            "schema": {
+              "example": "User",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operation",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "USER_CREATED",
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Початок періоду (UTC)",
+            "schema": {
+              "format": "date-time",
+              "example": "2026-11-01T00:00:00Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Кінець періоду (UTC)",
+            "schema": {
+              "format": "date-time",
+              "example": "2026-12-31T23:59:59Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Журнал адміністративних змін (фільтри, пагінація)",
+        "tags": [
+          "Журнал аудиту"
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Вхід користувача та отримання JWT-токена",
+        "tags": [
+          "Автентифікація"
+        ]
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Профіль поточного користувача",
+        "tags": [
+          "Автентифікація"
+        ]
+      }
+    },
+    "/api/auth/me/personal-data": {
+      "get": {
+        "operationId": "AuthController_myPersonalData",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Вивантажити власні персональні дані (GDPR, ст. 15, 20)",
+        "tags": [
+          "Автентифікація"
+        ]
+      }
+    },
+    "/api/users": {
+      "get": {
+        "operationId": "UsersController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Номер сторінки",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Кількість записів на сторінці",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "roleId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "isActive",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Пошук за email або ПІБ",
+            "schema": {
+              "example": "мельник",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Список користувачів (фільтри, пагінація)",
+        "tags": [
+          "Користувачі"
+        ]
+      },
+      "post": {
+        "operationId": "UsersController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Створити користувача",
+        "tags": [
+          "Користувачі"
+        ]
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "operationId": "UsersController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Користувач за ідентифікатором",
+        "tags": [
+          "Користувачі"
+        ]
+      },
+      "put": {
+        "operationId": "UsersController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Оновити дані користувача",
+        "tags": [
+          "Користувачі"
+        ]
+      },
+      "delete": {
+        "operationId": "UsersController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Видалити користувача (без історії сесій)",
+        "tags": [
+          "Користувачі"
+        ]
+      }
+    },
+    "/api/users/{id}/personal-data": {
+      "get": {
+        "operationId": "UsersController_exportPersonalData",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Вивантажити всі персональні дані користувача (GDPR, ст. 15, 20)",
+        "tags": [
+          "Користувачі"
+        ]
+      }
+    },
+    "/api/users/{id}/anonymize": {
+      "post": {
+        "operationId": "UsersController_anonymize",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Анонімізувати персональні дані користувача на його запит (GDPR, ст. 17)",
+        "tags": [
+          "Користувачі"
+        ]
+      }
+    },
+    "/api/roles": {
+      "get": {
+        "operationId": "RolesController_findAll",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Довідник ролей користувачів",
+        "tags": [
+          "Ролі"
+        ]
+      }
+    },
+    "/api/devices": {
+      "get": {
+        "operationId": "DevicesController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Номер сторінки",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Кількість записів на сторінці",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ownerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DeviceStatus"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Пошук за серійним номером або назвою",
+            "schema": {
+              "example": "HB-",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Список апаратних помічників (фільтри, пагінація)",
+        "tags": [
+          "Апаратні помічники"
+        ]
+      },
+      "post": {
+        "operationId": "DevicesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Зареєструвати пристрій (відповідь містить ключ пристрою)",
+        "tags": [
+          "Апаратні помічники"
+        ]
+      }
+    },
+    "/api/devices/{id}": {
+      "get": {
+        "operationId": "DevicesController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Пристрій за ідентифікатором",
+        "tags": [
+          "Апаратні помічники"
+        ]
+      },
+      "put": {
+        "operationId": "DevicesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Оновити пристрій (назва, власник, прошивка)",
+        "tags": [
+          "Апаратні помічники"
+        ]
+      },
+      "delete": {
+        "operationId": "DevicesController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Видалити пристрій (без історії подій і сесій)",
+        "tags": [
+          "Апаратні помічники"
+        ]
+      }
+    },
+    "/api/devices/{id}/revoke": {
+      "patch": {
+        "operationId": "DevicesController_revoke",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Відкликати ключ пристрою",
+        "tags": [
+          "Апаратні помічники"
+        ]
+      }
+    },
+    "/api/actions": {
+      "get": {
+        "operationId": "ActionsController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Номер сторінки",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Кількість записів на сторінці",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "riskLevel",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/RiskLevel"
+            }
+          },
+          {
+            "name": "isEnabled",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "roleId",
+            "required": false,
+            "in": "query",
+            "description": "Лише дії, дозволені цій ролі",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Пошук за кодом або назвою",
+            "schema": {
+              "example": "order",
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Мова, за назвою якою сортується список",
+            "schema": {
+              "$ref": "#/components/schemas/Locale"
+            }
+          },
+          {
+            "name": "units",
+            "required": false,
+            "in": "query",
+            "description": "Система мір, у якій показати одиниці та межі параметрів (поле display)",
+            "schema": {
+              "$ref": "#/components/schemas/MeasurementSystem"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Каталог дій з параметрами та ролями (фільтри, пагінація)",
+        "tags": [
+          "Каталог дозволених дій"
+        ]
+      },
+      "post": {
+        "operationId": "ActionsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateActionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Створити дію з параметрами",
+        "tags": [
+          "Каталог дозволених дій"
+        ]
+      }
+    },
+    "/api/actions/{id}": {
+      "get": {
+        "operationId": "ActionsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Дія за ідентифікатором",
+        "tags": [
+          "Каталог дозволених дій"
+        ]
+      },
+      "put": {
+        "operationId": "ActionsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateActionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Оновити дію (назви, ризик, доступність, ролі)",
+        "tags": [
+          "Каталог дозволених дій"
+        ]
+      },
+      "delete": {
+        "operationId": "ActionsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Видалити дію (якщо її не використано в командах)",
+        "tags": [
+          "Каталог дозволених дій"
+        ]
+      }
+    },
+    "/api/sessions": {
+      "get": {
+        "operationId": "SessionsController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Номер сторінки",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Кількість записів на сторінці",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "Ігнорується для ролі OPERATOR",
+            "schema": {
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "deviceId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "active",
+            "required": false,
+            "in": "query",
+            "description": "true — лише відкриті, false — лише завершені",
+            "schema": {
+              "example": true,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Архів сесій (оператор бачить лише власні)",
+        "tags": [
+          "Сесії"
+        ]
+      },
+      "post": {
+        "operationId": "SessionsController_start",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSessionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Відкрити сесію поточного користувача",
+        "tags": [
+          "Сесії"
+        ]
+      }
+    },
+    "/api/sessions/{id}": {
+      "get": {
+        "operationId": "SessionsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Сесія з командами",
+        "tags": [
+          "Сесії"
+        ]
+      }
+    },
+    "/api/sessions/{id}/end": {
+      "patch": {
+        "operationId": "SessionsController_end",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Завершити сесію",
+        "tags": [
+          "Сесії"
+        ]
+      }
+    },
+    "/api/commands": {
+      "get": {
+        "operationId": "CommandsController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Номер сторінки",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Кількість записів на сторінці",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CommandStatus"
+            }
+          },
+          {
+            "name": "actionId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 2,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sessionId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Створені не раніше (UTC)",
+            "schema": {
+              "format": "date-time",
+              "example": "2026-11-01T00:00:00Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Створені не пізніше (UTC)",
+            "schema": {
+              "format": "date-time",
+              "example": "2026-12-31T23:59:59Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Журнал команд (фільтри за станом, дією, сесією, періодом)",
+        "tags": [
+          "Команди"
+        ]
+      },
+      "post": {
+        "operationId": "CommandsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCommandDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Команда з таким ключем уже існує — повернуто наявну"
+          },
+          "201": {
+            "description": "Команду створено"
+          },
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Створити команду з оцінкою ризику (ідемпотентно за idempotencyKey)",
+        "tags": [
+          "Команди"
+        ]
+      }
+    },
+    "/api/commands/{id}": {
+      "get": {
+        "operationId": "CommandsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Команда за ідентифікатором",
+        "tags": [
+          "Команди"
+        ]
+      }
+    },
+    "/api/commands/{id}/confirm": {
+      "post": {
+        "operationId": "CommandsController_confirm",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Підтвердити команду на телефоні (після утримання датчика, режим HOLD_AND_PHONE)",
+        "tags": [
+          "Команди"
+        ]
+      }
+    },
+    "/api/commands/{id}/status": {
+      "patch": {
+        "operationId": "CommandsController_updateStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCommandStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Змінити стан команди (DISPATCHED, EXECUTED, FAILED, CANCELLED; перевіряються дозволені переходи)",
+        "tags": [
+          "Команди"
+        ]
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "operationId": "SettingsController_findAll",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Системні налаштування бізнес-логіки зі значеннями за замовчуванням",
+        "tags": [
+          "Адміністрування: налаштування"
+        ]
+      }
+    },
+    "/api/settings/{key}": {
+      "put": {
+        "operationId": "SettingsController_update",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSettingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Змінити налаштування (risk.weights, risk.thresholds, confirmation.ttlSeconds, confirmation.holdMs, workingHours, intent.minConfidence, llm)",
+        "tags": [
+          "Адміністрування: налаштування"
+        ]
+      }
+    },
+    "/api/device/events": {
+      "post": {
+        "operationId": "DeviceEventsController_ingestOne",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceEventDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Відсутній, невідомий або відкликаний ключ пристрою"
+          }
+        },
+        "security": [
+          {
+            "device-signature": []
+          },
+          {
+            "device-key": []
+          }
+        ],
+        "summary": "Надіслати одну подію від пристрою",
+        "tags": [
+          "Події пристрою (IoT-клієнт)"
+        ]
+      }
+    },
+    "/api/device/events/batch": {
+      "post": {
+        "operationId": "DeviceEventsController_ingestBatch",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceEventsBatchDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Відсутній, невідомий або відкликаний ключ пристрою"
+          }
+        },
+        "security": [
+          {
+            "device-signature": []
+          },
+          {
+            "device-key": []
+          }
+        ],
+        "summary": "Надіслати пакет подій (до 100) з дедуплікацією",
+        "tags": [
+          "Події пристрою (IoT-клієнт)"
+        ]
+      }
+    },
+    "/api/devices/{deviceId}/events": {
+      "get": {
+        "operationId": "DeviceEventsAdminController_findByDevice",
+        "parameters": [
+          {
+            "name": "deviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Номер сторінки",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Кількість записів на сторінці",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DeviceEventType"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "example": "2026-11-01T00:00:00Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "example": "2026-12-31T23:59:59Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Журнал подій пристрою (фільтри за типом і періодом)",
+        "tags": [
+          "Апаратні помічники"
+        ]
+      }
+    },
+    "/api/intents": {
+      "post": {
+        "operationId": "IntentsController_recognize",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecognizeIntentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Команду створено"
+          },
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          },
+          "422": {
+            "description": "Запит не відповідає жодній дозволеній дії"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Перетворити текст запиту на команду з каталогу (LLM або резервний алгоритм), оцінити ризик і визначити режим підтвердження",
+        "tags": [
+          "Розпізнавання запитів"
+        ]
+      }
+    },
+    "/api/device/state": {
+      "get": {
+        "operationId": "IotController_getState",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Відсутній, недійсний або відкликаний ключ чи підпис пристрою"
+          }
+        },
+        "security": [
+          {
+            "device-signature": []
+          },
+          {
+            "device-key": []
+          }
+        ],
+        "summary": "Отримати поточну команду на підтвердження, швидкі дії та налаштування",
+        "tags": [
+          "Синхронізація та телеметрія (IoT-клієнт)"
+        ]
+      }
+    },
+    "/api/device/quick-actions": {
+      "post": {
+        "operationId": "IotController_runQuickAction",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunQuickActionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "401": {
+            "description": "Відсутній, недійсний або відкликаний ключ чи підпис пристрою"
+          }
+        },
+        "security": [
+          {
+            "device-signature": []
+          },
+          {
+            "device-key": []
+          }
+        ],
+        "summary": "Створити команду зі швидкої дії, вибраної енкодером",
+        "tags": [
+          "Синхронізація та телеметрія (IoT-клієнт)"
+        ]
+      }
+    },
+    "/api/device/telemetry": {
+      "post": {
+        "operationId": "IotController_recordTelemetry",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceTelemetryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Відсутній, недійсний або відкликаний ключ чи підпис пристрою"
+          }
+        },
+        "security": [
+          {
+            "device-signature": []
+          },
+          {
+            "device-key": []
+          }
+        ],
+        "summary": "Надіслати телеметрію апаратного помічника (заряд, RSSI, буфер)",
+        "tags": [
+          "Синхронізація та телеметрія (IoT-клієнт)"
+        ]
+      }
+    },
+    "/api/analytics/commands": {
+      "get": {
+        "operationId": "AnalyticsController_getCommandStatistics",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Початок періоду (за замовчуванням — 30 днів тому)",
+            "schema": {
+              "format": "date-time",
+              "example": "2026-11-01T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Кінець періоду (за замовчуванням — зараз)",
+            "schema": {
+              "format": "date-time",
+              "example": "2026-12-31T23:59:59.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "timeZone",
+            "required": false,
+            "in": "query",
+            "description": "Часовий пояс, за яким команди групуються по днях (за замовчуванням — пояс поточного користувача)",
+            "schema": {
+              "example": "Europe/Kyiv",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Статистика команд: помилки за діями та днями, медіана і 95-й процентиль часу виконання, якість розпізнавання",
+        "tags": [
+          "Аналітика"
+        ]
+      }
+    },
+    "/api/admin/backups": {
+      "get": {
+        "operationId": "BackupsController_findAll",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Список резервних копій бази даних",
+        "tags": [
+          "Адміністрування: резервні копії"
+        ]
+      },
+      "post": {
+        "operationId": "BackupsController_create",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Створити резервну копію бази даних і налаштувань",
+        "tags": [
+          "Адміністрування: резервні копії"
+        ]
+      }
+    },
+    "/api/admin/backups/{name}": {
+      "get": {
+        "operationId": "BackupsController_download",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Завантажити файл резервної копії",
+        "tags": [
+          "Адміністрування: резервні копії"
+        ]
+      }
+    },
+    "/api/admin/backups/{name}/restore": {
+      "post": {
+        "operationId": "BackupsController_restore",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Відновити базу даних з резервної копії (перевіряються контрольна сума та версія схеми)",
+        "tags": [
+          "Адміністрування: резервні копії"
+        ]
+      }
+    },
+    "/api/admin/export": {
+      "get": {
+        "operationId": "TransferController_exportData",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Експортувати каталог дій і системні налаштування в JSON",
+        "tags": [
+          "Адміністрування: експорт та імпорт"
+        ]
+      }
+    },
+    "/api/admin/import": {
+      "post": {
+        "operationId": "TransferController_importData",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportDataDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Імпортувати каталог дій і налаштування з JSON (одна транзакція)",
+        "tags": [
+          "Адміністрування: експорт та імпорт"
+        ]
+      }
+    },
+    "/api/admin/certificates": {
+      "get": {
+        "operationId": "CertificatesController_findAll",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Сертифікати зі строком дії та станом (VALID, EXPIRING_SOON …)",
+        "tags": [
+          "Адміністрування: сертифікати"
+        ]
+      },
+      "post": {
+        "operationId": "CertificatesController_upload",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadCertificateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Завантажити сертифікат X.509 і закритий ключ у форматі PEM",
+        "tags": [
+          "Адміністрування: сертифікати"
+        ]
+      }
+    },
+    "/api/admin/certificates/{id}": {
+      "delete": {
+        "operationId": "CertificatesController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Видалити сертифікат",
+        "tags": [
+          "Адміністрування: сертифікати"
+        ]
+      }
+    },
+    "/api/admin/status": {
+      "get": {
+        "operationId": "SystemStatusController_getStatus",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Відсутній або недійсний JWT-токен"
+          },
+          "403": {
+            "description": "Недостатньо прав для операції"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Стан системи: БД, активні сесії, команди та пристрої, резервні копії, сертифікати, мовна модель",
+        "tags": [
+          "Адміністрування: моніторинг"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Allowed Actions API",
+    "description": "REST API серверної частини програмної системи керування дозволеними діями мобільного застосунку через апаратний помічник. Мова повідомлень: заголовок Accept-Language (uk, en).",
+    "version": "1.2",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      },
+      "device-key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Device-Key"
+      },
+      "device-signature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Device-Signature"
+      }
+    },
+    "schemas": {
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "admin@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "Admin123!"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "Locale": {
+        "type": "string",
+        "enum": [
+          "uk",
+          "en"
+        ]
+      },
+      "MeasurementSystem": {
+        "type": "string",
+        "enum": [
+          "METRIC",
+          "US",
+          "IMPERIAL"
+        ]
+      },
+      "CreateUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "new.operator@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "Operator123!",
+            "minLength": 8
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Петро Іваненко"
+          },
+          "roleId": {
+            "type": "number",
+            "example": 1,
+            "description": "Ідентифікатор ролі (див. GET /api/roles)"
+          },
+          "locale": {
+            "default": "uk",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Locale"
+              }
+            ]
+          },
+          "timeZone": {
+            "type": "string",
+            "example": "Europe/Kyiv",
+            "default": "Europe/Kyiv"
+          },
+          "measurementSystem": {
+            "default": "METRIC",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MeasurementSystem"
+              }
+            ]
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "fullName",
+          "roleId"
+        ]
+      },
+      "UpdateUserDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "example": "Петро Іваненко"
+          },
+          "roleId": {
+            "type": "number",
+            "example": 1
+          },
+          "locale": {
+            "example": "en",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Locale"
+              }
+            ]
+          },
+          "timeZone": {
+            "type": "string",
+            "example": "Europe/London"
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true
+          },
+          "measurementSystem": {
+            "description": "Система мір (якщо не передано — без змін)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MeasurementSystem"
+              }
+            ]
+          }
+        },
+        "required": [
+          "fullName",
+          "roleId",
+          "locale",
+          "timeZone",
+          "isActive"
+        ]
+      },
+      "DeviceStatus": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "REVOKED"
+        ]
+      },
+      "CreateDeviceDto": {
+        "type": "object",
+        "properties": {
+          "serialNumber": {
+            "type": "string",
+            "example": "HB-0003",
+            "description": "Серійний номер: великі латинські літери, цифри, дефіс"
+          },
+          "name": {
+            "type": "string",
+            "example": "Помічник складу №2"
+          },
+          "ownerId": {
+            "type": "number",
+            "example": 3,
+            "description": "Користувач, за яким закріплено пристрій"
+          },
+          "firmwareVersion": {
+            "type": "string",
+            "example": "1.0.0"
+          }
+        },
+        "required": [
+          "serialNumber",
+          "name"
+        ]
+      },
+      "UpdateDeviceDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Помічник складу №1 (зміна Б)"
+          },
+          "ownerId": {
+            "type": "object",
+            "example": 3,
+            "nullable": true
+          },
+          "firmwareVersion": {
+            "type": "object",
+            "example": "1.1.0",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "RiskLevel": {
+        "type": "string",
+        "enum": [
+          "LOW",
+          "MEDIUM",
+          "HIGH"
+        ]
+      },
+      "ParameterType": {
+        "type": "string",
+        "enum": [
+          "INTEGER",
+          "NUMBER",
+          "STRING",
+          "BOOLEAN"
+        ]
+      },
+      "ActionParameterDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "quantity",
+            "description": "Код параметра (латиниця, camelCase)"
+          },
+          "nameUk": {
+            "type": "string",
+            "example": "Кількість"
+          },
+          "nameEn": {
+            "type": "string",
+            "example": "Quantity"
+          },
+          "type": {
+            "example": "INTEGER",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ParameterType"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "example": "pcs",
+            "description": "Одиниця вимірювання"
+          },
+          "minValue": {
+            "type": "number",
+            "example": 1
+          },
+          "maxValue": {
+            "type": "number",
+            "example": 500
+          },
+          "isRequired": {
+            "type": "boolean",
+            "example": true,
+            "default": true
+          }
+        },
+        "required": [
+          "code",
+          "nameUk",
+          "nameEn",
+          "type"
+        ]
+      },
+      "CreateActionDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "stock.write_off",
+            "description": "Унікальний код дії (латиниця, крапка — роздільник)"
+          },
+          "nameUk": {
+            "type": "string",
+            "example": "Списати товар"
+          },
+          "nameEn": {
+            "type": "string",
+            "example": "Write off item"
+          },
+          "riskLevel": {
+            "example": "HIGH",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              }
+            ]
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "example": true,
+            "default": true
+          },
+          "roleIds": {
+            "example": [
+              1,
+              3
+            ],
+            "description": "Ролі, яким дозволено виконувати дію",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActionParameterDto"
+            }
+          },
+          "keywords": {
+            "example": [
+              "списати",
+              "списання",
+              "write off"
+            ],
+            "description": "Ключові слова для резервного розпізнавання запитів",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "nameUk",
+          "nameEn",
+          "riskLevel",
+          "roleIds",
+          "parameters"
+        ]
+      },
+      "UpdateActionDto": {
+        "type": "object",
+        "properties": {
+          "nameUk": {
+            "type": "string",
+            "example": "Списати пошкоджений товар"
+          },
+          "nameEn": {
+            "type": "string",
+            "example": "Write off damaged item"
+          },
+          "riskLevel": {
+            "example": "HIGH",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              }
+            ]
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "example": false
+          },
+          "roleIds": {
+            "example": [
+              3
+            ],
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "keywords": {
+            "example": [
+              "списати",
+              "write off"
+            ],
+            "description": "Новий набір ключових слів (якщо не передано — без змін)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "nameUk",
+          "nameEn",
+          "riskLevel",
+          "isEnabled",
+          "roleIds"
+        ]
+      },
+      "CreateSessionDto": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "type": "number",
+            "example": 1,
+            "description": "Апаратний помічник, через який працює користувач"
+          }
+        }
+      },
+      "CommandStatus": {
+        "type": "string",
+        "enum": [
+          "CREATED",
+          "PENDING_CONFIRMATION",
+          "CONFIRMED",
+          "DISPATCHED",
+          "EXECUTED",
+          "FAILED",
+          "CANCELLED",
+          "EXPIRED"
+        ]
+      },
+      "CommandParameterValueDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "quantity"
+          },
+          "value": {
+            "type": "string",
+            "example": "12",
+            "description": "Значення у текстовому вигляді"
+          },
+          "unit": {
+            "type": "string",
+            "example": "lb",
+            "description": "Одиниця введеного значення, якщо вона відрізняється від одиниці параметра (значення буде перетворено, наприклад lb → kg)"
+          }
+        },
+        "required": [
+          "code",
+          "value"
+        ]
+      },
+      "CreateCommandDto": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "number",
+            "example": 2,
+            "description": "Відкрита сесія поточного користувача"
+          },
+          "actionId": {
+            "type": "number",
+            "example": 2,
+            "description": "Дія з каталогу (наприклад, stock.set_quantity)"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "example": "demo-cmd-0001",
+            "description": "Ключ ідемпотентності, унікальний для команди"
+          },
+          "requestText": {
+            "type": "string",
+            "example": "зміни кількість SKU-778 на дванадцять"
+          },
+          "parameters": {
+            "example": [
+              {
+                "code": "sku",
+                "value": "SKU-778"
+              },
+              {
+                "code": "quantity",
+                "value": "12"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommandParameterValueDto"
+            }
+          }
+        },
+        "required": [
+          "sessionId",
+          "actionId",
+          "idempotencyKey",
+          "parameters"
+        ]
+      },
+      "UpdateCommandStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "example": "CONFIRMED",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommandStatus"
+              }
+            ]
+          },
+          "resultCode": {
+            "type": "string",
+            "example": "OK",
+            "description": "Код результату від мобільного застосунку"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "UpdateSettingDto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "object",
+            "example": {
+              "tap": 0.3,
+              "hold": 0.45
+            },
+            "description": "Число або об’єкт; правила перевірки описано для кожного ключа окремо"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "DeviceEventType": {
+        "type": "string",
+        "enum": [
+          "BUTTON_SHORT",
+          "BUTTON_DOUBLE",
+          "BUTTON_LONG",
+          "TOUCH_TAP",
+          "TOUCH_HOLD",
+          "ENCODER_TURN",
+          "COMMAND_RESULT"
+        ]
+      },
+      "DeviceEventDto": {
+        "type": "object",
+        "properties": {
+          "eventUid": {
+            "type": "string",
+            "example": "HB-0001-000006",
+            "description": "Унікальний ідентифікатор події на пристрої"
+          },
+          "seq": {
+            "type": "number",
+            "example": 6,
+            "description": "Порядковий номер події (лічильник пристрою)"
+          },
+          "type": {
+            "example": "BUTTON_SHORT",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeviceEventType"
+              }
+            ]
+          },
+          "value": {
+            "type": "number",
+            "example": 2,
+            "description": "Кроки енкодера, тривалість утримання (мс) або код результату"
+          },
+          "commandId": {
+            "type": "number",
+            "example": 1,
+            "description": "Команда, до якої належить подія"
+          },
+          "occurredAt": {
+            "type": "string",
+            "example": "2026-11-22T09:15:00.000Z",
+            "description": "Час події на пристрої (UTC, ISO 8601)"
+          }
+        },
+        "required": [
+          "eventUid",
+          "seq",
+          "type",
+          "occurredAt"
+        ]
+      },
+      "DeviceEventsBatchDto": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceEventDto"
+            }
+          }
+        },
+        "required": [
+          "events"
+        ]
+      },
+      "RecognizeIntentDto": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "number",
+            "example": 2,
+            "description": "Відкрита сесія поточного користувача"
+          },
+          "text": {
+            "type": "string",
+            "example": "зміни кількість SKU-778 на дванадцять",
+            "description": "Текст голосового запиту (аудіо на сервер не передається)"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "example": "intent-0001",
+            "description": "Ключ ідемпотентності команди, яка буде створена"
+          }
+        },
+        "required": [
+          "sessionId",
+          "text",
+          "idempotencyKey"
+        ]
+      },
+      "RunQuickActionDto": {
+        "type": "object",
+        "properties": {
+          "actionId": {
+            "type": "number",
+            "example": 3,
+            "description": "Дія з меню швидких дій (наприклад, timer.start)"
+          },
+          "value": {
+            "type": "number",
+            "example": 30,
+            "description": "Значення параметра дії, налаштоване енкодером"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "example": "HB-0001-qa-000001",
+            "description": "Ключ ідемпотентності: повторне надсилання не створює дубліката"
+          }
+        },
+        "required": [
+          "actionId",
+          "value",
+          "idempotencyKey"
+        ]
+      },
+      "DeviceTelemetryDto": {
+        "type": "object",
+        "properties": {
+          "batteryPct": {
+            "type": "number",
+            "example": 84.5,
+            "description": "Оцінка заряду батареї, %"
+          },
+          "batteryVoltageMv": {
+            "type": "number",
+            "example": 4015,
+            "description": "Напруга батареї, мВ"
+          },
+          "rssiDbm": {
+            "type": "number",
+            "example": -58.4,
+            "description": "Згладжений рівень сигналу Wi-Fi, дБм"
+          },
+          "rssiQuality": {
+            "type": "number",
+            "example": 83,
+            "description": "Якість сигналу Wi-Fi, 0–100 %"
+          },
+          "firmwareVersion": {
+            "type": "string",
+            "example": "1.1.0",
+            "description": "Версія прошивки пристрою"
+          },
+          "uptimeSec": {
+            "type": "number",
+            "example": 142,
+            "description": "Час безперервної роботи, с"
+          },
+          "freeHeapBytes": {
+            "type": "number",
+            "example": 198400,
+            "description": "Вільна оперативна пам’ять, байтів"
+          },
+          "bufferedEvents": {
+            "type": "number",
+            "example": 0,
+            "description": "Кількість подій у локальному буфері NVS"
+          },
+          "fsmState": {
+            "type": "string",
+            "example": "IDLE",
+            "description": "Поточний стан скінченного автомата"
+          },
+          "touchBaseline": {
+            "type": "number",
+            "example": 312.5,
+            "description": "Поточна адаптивна базова лінія датчика дотику"
+          },
+          "srttMs": {
+            "type": "number",
+            "example": 185.2,
+            "description": "Згладжений час відгуку сервера SRTT (RFC 6298), мс"
+          }
+        },
+        "required": [
+          "batteryPct",
+          "batteryVoltageMv",
+          "rssiDbm",
+          "rssiQuality",
+          "firmwareVersion",
+          "uptimeSec",
+          "freeHeapBytes",
+          "bufferedEvents",
+          "fsmState"
+        ]
+      },
+      "ImportActionDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "stock.write_off"
+          },
+          "nameUk": {
+            "type": "string",
+            "example": "Списати товар"
+          },
+          "nameEn": {
+            "type": "string",
+            "example": "Write off item"
+          },
+          "riskLevel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              }
+            ]
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "roles": {
+            "type": "array",
+            "example": [
+              "OPERATOR"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "OPERATOR",
+                "CATALOG_ADMIN",
+                "SYSTEM_ADMIN"
+              ]
+            }
+          },
+          "keywords": {
+            "example": [
+              "списати",
+              "write off"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActionParameterDto"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "nameUk",
+          "nameEn",
+          "riskLevel",
+          "isEnabled",
+          "roles",
+          "keywords",
+          "parameters"
+        ]
+      },
+      "ImportDataDto": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "example": "allowed-actions-catalog"
+          },
+          "version": {
+            "type": "number",
+            "example": 1
+          },
+          "exportedAt": {
+            "type": "string",
+            "example": "2026-12-09T18:00:00.000Z"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportActionDto"
+            }
+          },
+          "settings": {
+            "type": "object",
+            "example": {
+              "confirmation.ttlSeconds": 60
+            },
+            "description": "Налаштування: ключ → значення"
+          }
+        },
+        "required": [
+          "format",
+          "version",
+          "actions"
+        ]
+      },
+      "UploadCertificateDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "api-localhost"
+          },
+          "certificatePem": {
+            "type": "string",
+            "example": "-----BEGIN CERTIFICATE-----\n…\n-----END CERTIFICATE-----"
+          },
+          "privateKeyPem": {
+            "type": "string",
+            "example": "-----BEGIN PRIVATE KEY-----\n…\n-----END PRIVATE KEY-----",
+            "description": "Зберігається лише в зашифрованому вигляді"
+          }
+        },
+        "required": [
+          "name",
+          "certificatePem"
+        ]
+      }
+    }
+  }
+}
