@@ -1,0 +1,45 @@
+# Локальне розгортання всієї серверної частини однією командою:
+# docker compose up --build
+services:
+  db:
+    image: postgres:16
+    container_name: allowed-actions-lab5-db
+    environment:
+      POSTGRES_USER: helper
+      POSTGRES_PASSWORD: helper
+      POSTGRES_DB: allowed_actions
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helper -d allowed_actions"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Той самий образ, який розгортається у хмарі; секрети беруться з файлу .env
+  api:
+    build: .
+    container_name: allowed-actions-lab5-api
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Перегляд бази даних у браузері
+  adminer:
+    image: adminer
+    container_name: allowed-actions-lab5-adminer
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  db-data:
