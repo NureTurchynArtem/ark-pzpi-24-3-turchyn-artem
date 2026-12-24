@@ -418,14 +418,7 @@ function openTab(tab) {
     intent: loadCommands,
     catalog: loadCatalog,
     stats: loadStats,
-    admin: () =>
-      Promise.all([
-        loadStatus(),
-        loadDevices(),
-        loadSettings(),
-        loadBackups(),
-        loadCertificates(),
-      ]),
+    admin: loadAdministration,
     users: loadUsers,
     audit: loadAudit,
   };
@@ -652,6 +645,17 @@ async function loadStats() {
 
 // --- Адміністрування ---
 
+/** Завантажує всі розділи вкладки: потрібно після відновлення чи імпорту */
+function loadAdministration() {
+  return Promise.all([
+    loadStatus(),
+    loadDevices(),
+    loadSettings(),
+    loadBackups(),
+    loadCertificates(),
+  ]);
+}
+
 async function loadStatus() {
   const status = await api('GET', '/admin/status');
   $('#status-result').innerHTML = `<pre>${escapeHtml(JSON.stringify(status, null, 2))}</pre>`;
@@ -757,6 +761,7 @@ async function importFile(file) {
   const data = JSON.parse(await file.text());
   const result = await api('POST', '/admin/import', data);
   $('#import-result').textContent = JSON.stringify(result, null, 2);
+  await loadAdministration();
   showMessage(t('done'));
 }
 
@@ -813,6 +818,7 @@ async function handleClick(target) {
     if (confirm(t('confirmRestore', { name: data.restoreBackup }))) {
       const result = await api('POST', `/admin/backups/${data.restoreBackup}/restore`);
       const rows = Object.entries(result.rows).map(([name, count]) => `${name} ${count}`);
+      await loadAdministration();
       showMessage(`${t('restoredRows')}: ${rows.join(', ')}`);
     }
   } else if (data.deleteCertificate) {
